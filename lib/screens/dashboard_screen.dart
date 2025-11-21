@@ -4,43 +4,14 @@ import 'package:intapplication/widgets/stats_card.dart';
 import '../widgets/product_item.dart';
 import '../widgets/order_details_card.dart';
 import '../widgets/sales_chart.dart';
+import '../navbarsItems/Sidebar.dart';   
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({Key? key}) : super(key: key);
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.grey[100],
-      body: SafeArea(
-        child: Column(
-          children: [
-            _buildHeader(),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: .start,
-                  children: [
-                    _buildStateCard(),
-                    const SizedBox(height: 20),
-                    const SalesChart(),
-                    const SizedBox(height: 20),
-                    const OrderDetailsCard(),
-                    const SizedBox(height: 20),
-                    _buildTopSKUs(),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: _buildBottomNav(),
-    );
-  }
 
-  //adding serach bar on top
+
+  // header
   Widget _buildHeader() {
     return Container(
       padding: const EdgeInsets.all(16),
@@ -68,27 +39,23 @@ class DashboardScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
-              const Icon(Icons.chat_bubble_outline),
-              const SizedBox(width: 12),
-              const Icon(Icons.person_outline),
             ],
           ),
 
           const SizedBox(height: 16),
           Row(
-            mainAxisAlignment: .spaceBetween,
-            children: [
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: const [
               Column(
-                crossAxisAlignment: .start,
-                children: const [
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Text(
                     'Welcome Back Rahi',
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 5),
                   Text(
-                    'Dashboard- 11/20/2025',
+                    'Dashboard - 11/20/2025',
                     style: TextStyle(color: Colors.grey, fontSize: 12),
                   ),
                 ],
@@ -100,7 +67,7 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  //box containg stats
+  // statsbox
   Widget _buildStateCard() {
     final stats = [
       StatsData(
@@ -137,29 +104,56 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
- Widget _buildTopSKUs() {
+  // TOP SKU
+  Widget _buildTopSKUs() {
     final products = [
       ProductData(
         name: 'Cotton T-shirt - White/ Medium',
         sku: 'SKU 88 7022',
+        Quantity: '24',
         price: '\$69.5',
         originalPrice: '\$49.7',
-        imageUrl: '👕',
+        imageUrl:
+            'https://images.unsplash.com/photo-1652501099310-35cc40f22868?w=600&auto=format&fit=crop&q=60',
+        quantity: '24',
       ),
       ProductData(
         name: 'Delete Todes T922',
         sku: 'SKU 88 7022',
+        Quantity: '24',
         price: '\$76.5',
         originalPrice: '\$80.0',
-        imageUrl: '👔',
+        imageUrl:
+            'https://plus.unsplash.com/premium_photo-1673384389447-5a4364e7c93b?w=600&auto=format&fit=crop&q=60',
+        quantity: '14',
+      ),
+      ProductData(
+        name: 'Lasse Jensen',
+        sku: 'SKU 88 7022',
+        Quantity: '24',
+        price: '\$66.5',
+        originalPrice: '\$90.0',
+        imageUrl:
+            'https://images.unsplash.com/photo-1620812112510-ea35f4cc7875?w=600&auto=format&fit=crop&q=60',
+        quantity: '20',
+      ),
+      ProductData(
+        name: 'Jeans',
+        sku: 'SKU 88 7022',
+        Quantity: '24',
+        price: '\$30.5',
+        originalPrice: '\$45.0',
+        imageUrl:
+            'https://images.unsplash.com/photo-1589226849736-8d0e0c78e869?q=80&w=1025&auto=format&fit=crop',
+        quantity: '10',
       ),
     ];
 
     return Column(
-      crossAxisAlignment: .start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          mainAxisAlignment: .spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             const Text(
               'Top SKUs',
@@ -184,30 +178,42 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
+  // bottom navbars with menu
   Widget _buildBottomNav() {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.2),
-            spreadRadius: 1,
-            blurRadius: 5,
+    return Builder(
+      builder: (context) {
+        return Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.2),
+                spreadRadius: 1,
+                blurRadius: 5,
+              ),
+            ],
           ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Row(
-          mainAxisAlignment: .spaceAround,
-          children: [
-            _buildNavItem(Icons.menu, 'Menu', false),
-            _buildNavItem(Icons.home, 'Home', true),
-            _buildNavItem(Icons.notifications_outlined, 'Notification', false),
-            _buildNavItem(Icons.person_outline, 'Profile', false),
-          ],
-        ),
-      ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                // menu bar to open sidebar
+                GestureDetector(
+                  onTap: () {
+                    Scaffold.of(context).openDrawer();
+                  },
+                  child: _buildNavItem(Icons.menu, 'Menu', false),
+                ),
+
+                _buildNavItem(Icons.home, 'Home', true),
+                _buildNavItem(Icons.notifications_outlined, 'Notification', false),
+                _buildNavItem(Icons.person_outline, 'Profile', false),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -227,5 +233,43 @@ class DashboardScreen extends StatelessWidget {
       ],
     );
   }
-}
 
+  //calling functions
+    @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.grey[100],
+
+      // sidebar
+      drawer: const SidebarMenu(),
+
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildHeader(),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _buildStateCard(),
+                    const SizedBox(height: 20),
+                    const SalesChart(),
+                    const SizedBox(height: 20),
+                    const OrderDetailsCard(),
+                    const SizedBox(height: 20),
+                    _buildTopSKUs(),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+
+      // bottom navbar
+      bottomNavigationBar: _buildBottomNav(),
+    );
+  }
+}

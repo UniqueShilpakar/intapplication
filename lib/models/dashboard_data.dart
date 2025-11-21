@@ -18,6 +18,7 @@ class ProductData {
   final String name;
   final String sku;
   final String price;
+  final String quantity;
   final String originalPrice;
   final String imageUrl;
 
@@ -25,7 +26,9 @@ class ProductData {
     required this.name,
     required this.sku,
     required this.price,
+    required this.quantity,
     required this.originalPrice,
     required this.imageUrl,
+    required String Quantity,
   });
 }
